@@ -17,7 +17,7 @@ def get_args(func):
     '''
     if hasattr(func, 'argspec'):
         return func.argspec
-    return inspect.getargspec(func).args
+    return list(inspect.signature(func).parameters.keys())
 
 
 def make_key(*args):
@@ -25,7 +25,7 @@ def make_key(*args):
     key = ''
     for a in args:
         if hasattr(a, 'value'):
-            raise "value attribute deprecated"
+            raise ValueError("value attribute deprecated")
         else:
             key += str(a).lower()[0]
     return key

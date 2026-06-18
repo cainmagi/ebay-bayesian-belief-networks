@@ -1,5 +1,5 @@
 '''Generic Graph Classes'''
-from StringIO import StringIO
+from io import StringIO
 
 class Node(object):
 
@@ -68,12 +68,16 @@ class UndirectedGraph(object):
         fh = StringIO()
         fh.write('graph G {\n')
         fh.write('  graph [ dpi = 300 bgcolor="transparent" rankdir="LR"];\n')
-        edges = set()
+        edges = list()
+        _edges = set()
         for node in self.nodes:
             fh.write('  %s [ shape="ellipse" color="blue"];\n' % node.name)
             for neighbour in node.neighbours:
                 edge = [node.name, neighbour.name]
-                edges.add(tuple(sorted(edge)))
+                _edge = tuple(sorted(edge))
+                if _edge not in _edges:
+                    _edges.add(_edge)
+                    edges.append(_edge)
         for source, target in edges:
             fh.write('  %s -- %s;\n' % (source, target))
         fh.write('}\n')
