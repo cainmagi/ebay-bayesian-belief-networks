@@ -4,8 +4,8 @@ import os
 
 from bayesian.bbn import *
 
-
-def pytest_funcarg__sprinkler_graph(request):
+@pytest.fixture
+def sprinkler_graph(request):
     '''The Sprinkler Example as a moralized undirected graph
     to be used in tests.
     '''
@@ -37,10 +37,10 @@ class TestUndirectedGraph():
   Sprinkler [ shape="ellipse" color="blue"];
   Rain [ shape="ellipse" color="blue"];
   WetGrass [ shape="ellipse" color="blue"];
-  Rain -- WetGrass;
-  Sprinkler -- WetGrass;
   Cloudy -- Sprinkler;
   Cloudy -- Rain;
+  Sprinkler -- WetGrass;
+  Rain -- WetGrass;
 }
 '''
         assert sprinkler_graph.get_graphviz_source() == gv_src

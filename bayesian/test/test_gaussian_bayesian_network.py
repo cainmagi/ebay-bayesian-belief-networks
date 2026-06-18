@@ -9,7 +9,8 @@ from bayesian.examples.gaussian_bayesian_networks.river import (
     f_a, f_b, f_c, f_d)
 
 
-def pytest_funcarg__river_graph(request):
+@pytest.fixture
+def river_graph(request):
     g = build_graph(f_a, f_b, f_c, f_d)
     return g
 

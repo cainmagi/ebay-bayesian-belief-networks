@@ -1,9 +1,12 @@
 '''Test the Earthquake Example as a Factor Graph.'''
+import pytest
+
 from bayesian.factor_graph import build_graph
 from bayesian.examples.factor_graphs.earthquake import *
 
 
-def pytest_funcarg__earthquake_factor_graph(request):
+@pytest.fixture
+def earthquake_factor_graph(request):
     g = build_graph(
         f_burglary, f_earthquake, f_alarm,
         f_johncalls, f_marycalls)

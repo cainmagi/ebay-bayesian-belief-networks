@@ -1,9 +1,12 @@
 '''Test the Earthquake Example BBN.'''
+import pytest
+
 from bayesian.bbn import build_bbn
 from bayesian.examples.bbns.earthquake import *
 
 
-def pytest_funcarg__earthquake_bbn(request):
+@pytest.fixture
+def earthquake_bbn(request):
     g = build_bbn(
         f_burglary, f_earthquake, f_alarm,
         f_johncalls, f_marycalls)

@@ -4,22 +4,26 @@ from itertools import product as xproduct
 from bayesian.gaussian import *
 
 
-def pytest_funcarg__means_vector_a(request):
+@pytest.fixture
+def means_vector_a(request):
     m = MeansVector([[0], [1], [2]], names=('a', 'b', 'c'))
     return m
 
 
-def pytest_funcarg__means_vector_b(request):
+@pytest.fixture
+def means_vector_b(request):
     m = MeansVector([[0], [1], [2]], names=('a', 'b', 'c'))
     return m
 
 
-def pytest_funcarg__means_vector_c(request):
+@pytest.fixture
+def means_vector_c(request):
     m = MeansVector([[0], [1], [2]], names=('a', 'b', 'd'))
     return m
 
 
-def pytest_funcarg__means_vector_d(request):
+@pytest.fixture
+def means_vector_d(request):
     m = MeansVector([[0], [1], [3]], names=('a', 'b', 'c'))
     return m
 
@@ -274,8 +278,8 @@ class TestGaussian():
                 [12, 13, 28, 42]],
             names=['a', 'b', 'c', 'd'])
         sigma_xx, sigma_xy, sigma_yx, sigma_yy = sigma.split('a')
-        print sigma_xx
-        print sigma_xy
+        print(sigma_xx)
+        print(sigma_xy)
         for name in ['b', 'c', 'd']:
             assert name in sigma_xx.names
             assert name in sigma_xy.names

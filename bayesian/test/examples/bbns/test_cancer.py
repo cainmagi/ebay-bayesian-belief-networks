@@ -1,9 +1,12 @@
 '''Test the cancer example as a BBN.'''
+import pytest
+
 from bayesian.bbn import build_bbn
 from bayesian.examples.bbns.cancer import fP, fS, fC, fX, fD
 
 
-def pytest_funcarg__cancer_graph(request):
+@pytest.fixture
+def cancer_graph(request):
     g = build_bbn(
         fP, fS, fC, fX, fD,
         domains={

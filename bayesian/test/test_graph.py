@@ -8,7 +8,8 @@ from bayesian.examples.gaussian_bayesian_networks.river import (
     f_a, f_b, f_c, f_d)
 
 
-def pytest_funcarg__river_graph(request):
+@pytest.fixture
+def river_graph(request):
     g = build_gbn(f_a, f_b, f_c, f_d)
     return g
 
@@ -31,7 +32,8 @@ def fB(x2):
 fB.domains = dict(x2=[True, False])
 
 
-def pytest_funcarg__eliminate_var_factor(request):
+@pytest.fixture
+def eliminate_var_factor(request):
     '''Get a factor to test variable elimination'''
 
     def factor(x1, x2, x3):
@@ -746,7 +748,7 @@ def test_discover_sample_ordering():
          fMontyDoor_node])
 
     assert graph.verify() is True
-    ordering = graph.discover_sample_ordering()
+    ordering = list(graph.discover_sample_ordering())
     assert len(ordering) == 3
     assert ordering[0][0].name == 'ActualDoor'
     assert ordering[0][1].__name__ == 'fActualDoor'

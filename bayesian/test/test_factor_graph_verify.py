@@ -2,17 +2,20 @@ import pytest
 from bayesian.factor_graph import *
 
 
-def pytest_funcarg__x1(request):
+@pytest.fixture
+def x1(request):
     x1 = VariableNode('x1')
     return x1
 
 
-def pytest_funcarg__x2(request):
+@pytest.fixture
+def x2(request):
     x2 = VariableNode('x2')
     return x2
 
 
-def pytest_funcarg__fA_node(request):
+@pytest.fixture
+def fA_node(request):
 
     def fA(x1):
         return 0.5
@@ -21,7 +24,8 @@ def pytest_funcarg__fA_node(request):
     return fA_node
 
 
-def pytest_funcarg__simple_valid_graph(request):
+@pytest.fixture
+def simple_valid_graph(request):
 
     def fA(x1):
         return 0.5
@@ -33,7 +37,8 @@ def pytest_funcarg__simple_valid_graph(request):
     return graph
 
 
-def pytest_funcarg__graph_with_function_as_node(request):
+@pytest.fixture
+def graph_with_function_as_node(request):
     '''
     A common error is to instantiate the
     graph with the function instead of
@@ -50,7 +55,8 @@ def pytest_funcarg__graph_with_function_as_node(request):
     return graph
 
 
-def pytest_funcarg__graph_with_empty_func_domains(request):
+@pytest.fixture
+def graph_with_empty_func_domains(request):
 
     def fA(x1):
         return 0.5
@@ -63,7 +69,8 @@ def pytest_funcarg__graph_with_empty_func_domains(request):
     return graph
 
 
-def pytest_funcarg__graph_with_missing_func_domains(request):
+@pytest.fixture
+def graph_with_missing_func_domains(request):
 
     def fA(x1):
         return 0.5
@@ -76,7 +83,8 @@ def pytest_funcarg__graph_with_missing_func_domains(request):
     return graph
 
 
-def pytest_funcarg__graph_with_cycle(request):
+@pytest.fixture
+def graph_with_cycle(request):
     '''
     This graph looks like this BBN:
 

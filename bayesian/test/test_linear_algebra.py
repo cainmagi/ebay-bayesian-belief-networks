@@ -4,7 +4,8 @@ import pytest
 from bayesian.linear_algebra import *
 
 
-def pytest_funcarg__matrix_a(request):
+@pytest.fixture
+def matrix_a(request):
     m = Matrix([
         [1, 2, 3],
         [4, 5, 6]
@@ -12,7 +13,8 @@ def pytest_funcarg__matrix_a(request):
     return m
 
 
-def pytest_funcarg__matrix_b(request):
+@pytest.fixture
+def matrix_b(request):
     m = Matrix([
         [1, 2],
         [3, 4],
@@ -21,7 +23,8 @@ def pytest_funcarg__matrix_b(request):
     return m
 
 
-def pytest_funcarg__matrix_c(request):
+@pytest.fixture
+def matrix_c(request):
     m = Matrix([
         [4, 4, 8, 12],
         [4, 5, 8, 13],
@@ -30,7 +33,8 @@ def pytest_funcarg__matrix_c(request):
         ])
     return m
 
-def pytest_funcarg__matrix_e(request):
+@pytest.fixture
+def matrix_e(request):
     m = Matrix([
         [4, 4, 8, 12],
         [4, 5, 8, 13],
@@ -39,7 +43,8 @@ def pytest_funcarg__matrix_e(request):
         ])
     return m
 
-def pytest_funcarg__matrix_f(request):
+@pytest.fixture
+def matrix_f(request):
     '''differs in one cell to matrix_e'''
     m = Matrix([
         [4, 4, 8, 12],
@@ -50,7 +55,8 @@ def pytest_funcarg__matrix_f(request):
     return m
 
 
-def pytest_funcarg__matrix_d(request):
+@pytest.fixture
+def matrix_d(request):
     m = Matrix([
         [0],
         [1],
@@ -61,7 +67,8 @@ def pytest_funcarg__matrix_d(request):
     return m
 
 
-def pytest_funcarg__matrix_g(request):
+@pytest.fixture
+def matrix_g(request):
     m = Matrix([[-2, 2, -3],
                 [-1, 1, 3],
                 [2, 0, -1]])

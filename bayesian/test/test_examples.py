@@ -1,4 +1,6 @@
 '''Unit tests for the examples in the examples dir.'''
+import pytest
+
 from bayesian.factor_graph import build_graph
 from bayesian.examples.factor_graphs.cancer import fP, fS, fC, fX, fD
 
@@ -19,7 +21,8 @@ the examples directory.
 '''
 
 
-def pytest_funcarg__cancer_graph(request):
+@pytest.fixture
+def cancer_graph(request):
     g = build_graph(
         fP, fS, fC, fX, fD,
         domains={

@@ -23,7 +23,8 @@ def f_monty_door(prize_door, guest_door, monty_door):
     return 1
 
 
-def pytest_funcarg__monty_graph(request):
+@pytest.fixture
+def monty_graph(request):
     g = build_graph(
         f_prize_door,
         f_guest_door,

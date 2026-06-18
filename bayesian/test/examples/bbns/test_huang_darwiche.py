@@ -1,9 +1,12 @@
 '''Test the Huang-Darwiche example as a BBN.'''
+import pytest
+
 from bayesian.bbn import build_bbn
 from bayesian.examples.bbns.huang_darwiche import *
 
 
-def pytest_funcarg__huang_darwiche_bbn(request):
+@pytest.fixture
+def huang_darwiche_bbn(request):
     g = build_bbn(
         f_a, f_b, f_c, f_d,
         f_e, f_f, f_g, f_h)
