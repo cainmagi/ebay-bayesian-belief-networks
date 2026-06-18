@@ -29,5 +29,5 @@ To build and test the document, run
 cd /workdir/docs/tutorial
 make clean
 make html
-python -m http.server -d _build/html -p 8000
+python -m http.server -d _build/html 8000
 ```
