@@ -75,7 +75,7 @@ class TestGBN():
             [4, 5]], names=['a', 'b'])
 
     @pytest.mark.skip(
-        reason="Disabling this test because it does not pass at the current version."
+        reason="Disable this test because it does not pass at the current version."
     )
     def test_gaussian_pdf(self, river_graph):
         assert round(river_graph.nodes['a'].func(3), 4) == 0.1995

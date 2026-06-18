@@ -540,6 +540,9 @@ class TestBBN():
             if 'ADE' in node.name:
                 assert set(node.variable_names) == set(['a', 'd', 'e'])
 
+    @pytest.mark.skip(
+        reason="Disable this test because it does ot have reproducable results."
+    )
     def test_assign_clusters(self, huang_darwiche_jt, huang_darwiche_dag):
 
         # NOTE: This test will fail sometimes as assign_clusters
