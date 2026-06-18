@@ -1,0 +1,116 @@
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bayesian"
+authors = [{ name = "Neville Newey", email = "nn@theneweys.org" }]
+maintainers = [
+  { name = "Neville Newey", email = "nn@theneweys.org" },
+  { name = "Yuchen Jin", email = "cainmagi@gmail.com" },
+]
+version = "0.1.7"
+description = "Bayesian Inference Engine using Factor Graphs."
+dynamic = ["readme", "dependencies"]
+keywords = [
+  "python",
+  "python3",
+  "python-library",
+  "bayesian",
+  "bayesian-networks",
+  "bayesian-belief-networks",
+]
+license = "Apache-2.0"
+license-files = ["LICENSE.txt"]
+requires-python = ">=3.10"
+
+[project.urls]
+Homepage = "https://github.com/eBay/bayesian-belief-networks"
+Repository = "https://github.com/eBay/bayesian-belief-networks.git"
+Issues = "https://github.com/eBay/bayesian-belief-networks/issues"
+
+[tool.setuptools]
+zip-safe = true
+include-package-data = false
+
+[tool.setuptools.dynamic]
+readme = { file = ["README.txt"], content-type = "text/plain" }
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bayesian*"]
+exclude = [
+  "version",
+  "docker",
+  "bayesian.test*",
+  "bayesian.examples*",
+  "requirements*",
+  "docs*",
+  "instance",
+  "migrations",
+]
+namespaces = false
+
+[tool.black]
+line-length = 88
+include = '\.pyi?$'
+# 'extend-exclude' excludes files or directories in addition to the defaults
+extend-exclude = '''
+# A regex preceded with ^/ will apply only to files and directories
+# in the root of the project.
+(
+  ^/docs
+  |^/bayesian\.egg-info
+  |^/instance
+  |^/migrations
+  |^/requirements
+  |^/bayesian/tests/data
+)
+'''
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+testpaths = "bayesian/test"
+addopts = "-rsxX -vv"
+log_level = "DEBUG"
+log_format = "%(name)s | %(filename)s - %(funcName)s @ %(asctime)s: %(levelname)s %(message)s"
+log_date_format = "%Y-%m-%d %H:%M:%S"
+log_cli = true
+log_cli_level = "DEBUG"
+filterwarnings = []
+
+[tool.pyright]
+include = ["bayesian"]
+exclude = [
+  "**/node_modules",
+  "**/.*",
+  "**/__pycache__",
+  "alpha-*",
+  "data-*",
+  "logs",
+  "outputs",
+  "docs",
+  "requirements",
+  "instance",
+  "migrations",
+  ".VSCodeCounter",
+  ".github",
+  ".git",
+  "deps",
+  "inst/deps",
+  "man",
+  "env",
+  "ENV",
+  "venv",
+  "VENV",
+  ".env",
+  ".venv",
+  "typestubs",
+  "setup.py",
+  "version",
+]
+ignore = ["version", "setup.py"]
+defineConstant = { DEBUG = true }
+reportMissingImports = "error"
+reportMissingTypeStubs = false

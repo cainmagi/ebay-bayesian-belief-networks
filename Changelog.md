@@ -8,3 +8,5 @@
 
 1. Migrate the codes from Python 2.x to Python 3.10+ style.
 2. Migrate the test codes to the newest `pytest` style.
+3. Add docker images and a new readme file.
+4. Add modern Python project configuration files.
