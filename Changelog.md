@@ -14,3 +14,4 @@
 6. Make a failed test `test_gaussian_bayesian_network.test_gaussian_pdf` skipped for the current version.
 7. Make another test `test_bbn.test_assign_clusters` skipped because its results are not reproducable.
 8. Reconfigure the Docker scripts for preparing the environment of document building.
+9. Fix document errors.
