@@ -11,3 +11,4 @@
 3. Add docker images and a new readme file.
 4. Add modern Python project configuration files.
 5. Add GitHub workflow for builds.
+6. Make a failed test `test_gaussian_bayesian_network.test_gaussian_pdf` skipped for the current version.
