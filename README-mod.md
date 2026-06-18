@@ -14,3 +14,11 @@ This short readme file explains the modifications comapred to the original versi
 3. **Modern project configurations**: Support modern configurations tools such as `setuptools`, `build`, `black`, `flake8`, and a VSCode workspace file.
    
 4. **Corrected tests**: Fix the errors existing in the test codes.
+
+To develop the package, after launching the `docker compose up`, use the following commands to start a simple test:
+
+```sh
+cd /workdir
+python -m pip install -e .
+python -m pytest
+```
