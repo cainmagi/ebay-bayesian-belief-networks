@@ -22,3 +22,12 @@ cd /workdir
 python -m pip install -e .
 python -m pytest
 ```
+
+To build and test the document, run
+
+```sh
+cd /workdir/docs/tutorial
+make clean
+make html
+python -m http.server -d _build/html -p 8000
+```
