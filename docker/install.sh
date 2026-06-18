@@ -45,7 +45,7 @@ APT_OPTIONS="-o Acquire::Retries=5 -o Acquire::http::timeout=20 -o Acquire::http
 msg "Install dependencies by APT."
 apt-get -y update || fail && apt-get $APT_OPTIONS -y install \
     apt-utils apt-transport-https curl wget \
-    gnupg2 lsb-release sudo || fail
+    gnupg2 lsb-release sudo locales || fail
 
 if ! nvm_has "lsb_release"; then
     msg_err "lsb_release does not exist. This should not happen. Please contact the author for technical supports."
@@ -61,10 +61,17 @@ else
 	msg_err "The base image is an unknown OS, this dockerfile does not support it: ${NAME_OS}."
 fi
 
+msg "Set locales"
+echo "LC_ALL=en_US.UTF-8" >> /etc/environment
+echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen
+echo "LANG=en_US.UTF-8" > /etc/locale.conf
+locale-gen en_US.UTF-8 || fail
+update-locale LANG=en_US.UTF-8 LANGUAGE=en_US.UTF-8 LC_ALL=en_US.UTF-8 || fail
+
 msg "Install developer's dependencies by APT."
 apt-get -y upgrade || fail
 apt-get -y update -qq || fail
-apt-get $APT_OPTIONS -y install git-core procps || fail
+apt-get $APT_OPTIONS -y install git-core procps make || fail
 msg "Successfully install developer's dependencies."
 
 # Finalizing the APT installations.

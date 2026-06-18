@@ -1,5 +1,7 @@
 # User temp files
 /alpha*
+/docs/**/build
+/docs/**/_build
 
 *.py[cod]
 
