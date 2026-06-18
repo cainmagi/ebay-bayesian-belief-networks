@@ -10,3 +10,4 @@
 2. Migrate the test codes to the newest `pytest` style.
 3. Add docker images and a new readme file.
 4. Add modern Python project configuration files.
+5. Add GitHub workflow for builds.
